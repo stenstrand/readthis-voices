@@ -1,0 +1,35 @@
+# Copies the dictation model archive listed in DICTATION_SHA256SUMS from the upstream
+# k2-fsa/sherpa-onnx "asr-models" release into the release dictation-v1 of this repo. The download is
+# verified first, so the asset is a byte-identical copy.
+name: publish-dictation
+# On demand only: no push trigger. Run: gh workflow run publish-dictation.yml
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          mkdir dist
+          while read -r sum name; do
+            curl --fail --location --silent --show-error -o "dist/$name" \
+              "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$name"
+          done < DICTATION_SHA256SUMS
+          (cd dist && sha256sum -c ../DICTATION_SHA256SUMS)
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view dictation-v1 >/dev/null 2>&1 || gh release create dictation-v1 \
+            --title "Dictation v1" \
+            --notes "Byte-identical copy of the upstream sherpa-onnx Parakeet TDT 0.6B v3 int8 archive. NVIDIA, CC BY 4.0. See LICENSES.md."
+          gh release upload dictation-v1 dist/*.tar.bz2 --clobber

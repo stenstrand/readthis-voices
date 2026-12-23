@@ -19,3 +19,9 @@ Not mirrored here (licence unclear, fetched from the upstream release only): pao
 Licence texts: CC0 https://creativecommons.org/publicdomain/zero/1.0/ , CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/ , CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ ,
 Apache-2.0 https://www.apache.org/licenses/LICENSE-2.0
+
+## Dictation model (release `dictation-v1`)
+
+`sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2`: "parakeet-tdt-0.6b-v3" by NVIDIA, licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3. Exported to ONNX and quantised
+to int8 by the sherpa-onnx project; mirrored here without further change.
