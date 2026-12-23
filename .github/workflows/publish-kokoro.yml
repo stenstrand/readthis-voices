@@ -1,0 +1,36 @@
+# Copies the Kokoro pack listed in KOKORO_SHA256SUMS from the upstream k2-fsa/sherpa-onnx
+# "tts-models" release into the release kokoro-v1 of this repo. The download is verified first, so
+# the asset is a byte-identical copy. Upstream has replaced this file in place before (26 Oct 2026),
+# so never re-publish over an existing tag with different bytes: use a new tag.
+name: publish-kokoro
+# On demand only: no push trigger. Run: gh workflow run publish-kokoro.yml
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          mkdir dist
+          while read -r sum name; do
+            curl --fail --location --silent --show-error -o "dist/$name" \
+              "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$name"
+          done < KOKORO_SHA256SUMS
+          (cd dist && sha256sum -c ../KOKORO_SHA256SUMS)
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view kokoro-v1 >/dev/null 2>&1 || gh release create kokoro-v1 \
+            --title "Kokoro v1" \
+            --notes "Byte-identical copy of the upstream sherpa-onnx kokoro-multi-lang-v1_0 archive as published 26 Oct 2026. Apache 2.0. See LICENSES.md."
+          gh release upload kokoro-v1 dist/*.tar.bz2

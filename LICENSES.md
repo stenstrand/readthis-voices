@@ -25,3 +25,9 @@ Apache-2.0 https://www.apache.org/licenses/LICENSE-2.0
 `sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2`: "parakeet-tdt-0.6b-v3" by NVIDIA, licensed CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3. Exported to ONNX and quantised
 to int8 by the sherpa-onnx project; mirrored here without further change.
+
+## Kokoro (release `kokoro-v1`)
+
+`kokoro-multi-lang-v1_0.tar.bz2`: Kokoro v1.0 by hexgrad, licensed Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0),
+https://huggingface.co/hexgrad/Kokoro-82M. Exported to ONNX by the sherpa-onnx project; mirrored here without further change.
+The archive carries its `LICENSE` file and the espeak-ng data it needs.
